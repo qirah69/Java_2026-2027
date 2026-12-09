@@ -9,10 +9,11 @@ import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import interpreter.model.type.IntType;
 import java.io.IOException;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
 
         // 1. Check if variable is declared and is an integer
@@ -41,7 +42,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
         } catch (IOException | NumberFormatException e) {
             throw new StatementException("readFile: error reading " + fileName + ": " + e.getMessage());
         }
-        return state;
+        return Optional.of(state);
     }
 
     @Override

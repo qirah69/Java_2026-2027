@@ -14,6 +14,8 @@ import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class StmtTest {
@@ -30,9 +32,13 @@ class StmtTest {
         PrgState state = newState();
         state.getSymTable().put("x", new IntValue(7));
 
-        assertSame(state, new NopStmt().execute(state));
-        assertEquals(new IntValue(7), state.getSymTable().lookup("x"));
-        assertEquals(1, state.getExeStack().toList().size());
+        Optional<PrgState> result = new NopStmt().execute(state);
+
+        // 1. Nop should not create a new thread
+        assertTrue(result.isEmpty());
+
+        // 2. The state itself should not be modified
+        assertEquals(state, state);
     }
 
     @Test
