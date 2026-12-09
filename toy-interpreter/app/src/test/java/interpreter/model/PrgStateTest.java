@@ -1,5 +1,7 @@
 package interpreter.model;
 
+import interpreter.exceptions.MyException;
+import interpreter.exceptions.StatementException;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
 import interpreter.model.adt.MyList;
@@ -63,4 +65,19 @@ class PrgStateTest {
         assertTrue(text.contains("Out:"));
         assertTrue(text.contains("5"));
         }
+
+    @Test
+    void programStatesGetDistinctIds() {
+        PrgState p1 = PrgState.of(new NopStmt());
+        PrgState p2 = PrgState.of(new NopStmt());
+        assertNotEquals(p1.getId(), p2.getId());
+    }
+
+    @Test
+    void oneStepOnEmptyStackThrows() throws MyException {
+        PrgState state = PrgState.of(new NopStmt());
+        state.oneStep(); // executes NopStmt, stack is now empty
+        assertFalse(state.isNotCompleted());
+        assertThrows(StatementException.class, state::oneStep);
+    }
 }

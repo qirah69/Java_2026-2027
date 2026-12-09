@@ -33,7 +33,7 @@ public class Controller {
         if (displayFlag) display(prg, step);
 
         while (!prg.getExeStack().isEmpty()) {
-            oneStep(prg);
+            prg.oneStep();
             step++;
 
             repo.logPrgStateExec(); // Log after step
