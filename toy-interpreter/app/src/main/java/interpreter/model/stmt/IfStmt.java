@@ -18,7 +18,7 @@ public record IfStmt(IExp cond, IStmt thenS, IStmt elseS) implements IStmt {
             throw new StatementException("if condition is not a boolean");
 
         state.getExeStack().push(b ? thenS : elseS);
-        return Optional.of(state);
+        return Optional.empty();
     }
 
     @Override

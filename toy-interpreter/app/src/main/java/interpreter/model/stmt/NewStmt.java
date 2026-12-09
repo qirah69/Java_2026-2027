@@ -28,7 +28,7 @@ public record NewStmt(String varName, IExp exp) implements IStmt {
 
         int address = state.getHeap().allocate(value);
         symTable.update(varName, new RefValue(address, ref.locationType()));
-        return Optional.of(state);
+        return Optional.empty();
     }
 
     @Override

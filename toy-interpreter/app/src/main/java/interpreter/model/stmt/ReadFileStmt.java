@@ -42,7 +42,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
         } catch (IOException | NumberFormatException e) {
             throw new StatementException("readFile: error reading " + fileName + ": " + e.getMessage());
         }
-        return Optional.of(state);
+        return Optional.empty();
     }
 
     @Override

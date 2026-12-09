@@ -31,7 +31,7 @@ public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
                     + ", expected " + ref.locationType());
 
         state.getHeap().update(address, val);
-        return Optional.of(state);
+        return Optional.empty();
     }
 
     @Override

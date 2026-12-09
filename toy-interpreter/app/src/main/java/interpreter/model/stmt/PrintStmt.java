@@ -12,7 +12,7 @@ public record PrintStmt(IExp exp) implements IStmt {
     public Optional<PrgState> execute(PrgState state) throws MyException {
         IValue val = exp.eval(state.getSymTable(), state.getHeap());
         state.getOut().add(val);
-        return Optional.of(state);
+        return Optional.empty();
     }
 
     @Override

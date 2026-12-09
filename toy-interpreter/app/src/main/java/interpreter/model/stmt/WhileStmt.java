@@ -22,7 +22,7 @@ public record WhileStmt(IExp cond, IStmt body) implements IStmt {
             state.getExeStack().push(body);
         }
 
-        return Optional.of(state);
+        return Optional.empty();
     }
 
     @Override

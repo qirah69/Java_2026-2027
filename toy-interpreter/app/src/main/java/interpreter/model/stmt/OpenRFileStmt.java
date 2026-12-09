@@ -30,7 +30,7 @@ public record OpenRFileStmt(IExp exp) implements IStmt {
         } catch (IOException e) {
             throw new StatementException("openRFile: cannot open " + fileName + ": " + e.getMessage());
         }
-        return Optional.of(state);
+        return Optional.empty();
     }
 
     @Override

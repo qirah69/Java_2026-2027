@@ -18,7 +18,7 @@ public record VarDeclStmt(String name, IType type) implements IStmt {
             throw new StatementException("variable '" + name + "' is already declared");
 
         symTable.put(name, type.defaultValue());
-        return Optional.of(state);
+        return Optional.empty();
     }
 
     @Override

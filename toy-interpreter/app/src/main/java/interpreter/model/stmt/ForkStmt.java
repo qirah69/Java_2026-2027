@@ -16,8 +16,7 @@ public record ForkStmt(IStmt stmt) implements IStmt {
                 state.getFileTable(),
                 state.getHeap(),
                 stmt);
-        return Optional.of(child);
-    }
+        return Optional.of(child);}
 
     @Override
     public String toString() {
