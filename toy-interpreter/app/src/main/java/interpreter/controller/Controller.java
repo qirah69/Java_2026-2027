@@ -1,12 +1,10 @@
 package interpreter.controller;
 
 import interpreter.exceptions.MyException;
-import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
-import interpreter.model.stmt.IStmt;
 import interpreter.repository.IRepository;
 
-import java.util.Optional;
+import java.util.List;
 
 public class Controller {
     private final IRepository repo;
@@ -17,18 +15,13 @@ public class Controller {
         this.displayFlag = displayFlag;
     }
 
-    public Optional<PrgState> oneStep(PrgState state) throws MyException {
-        var stack = state.getExeStack();
-        if (stack.isEmpty())
-            throw new StatementException("program state stack is empty");
-        IStmt crtStmt = stack.pop();
-        return crtStmt.execute(state); // returns Optional<PrgState>
-    }
+    public void allStep() throws MyException, InterruptedException {
+        List<PrgState> prgList = repo.getPrgList();
+        if (prgList.isEmpty()) return;
 
-    public void allStep() throws MyException {
-        PrgState prg = repo.getCrtPrg();
+        PrgState prg = prgList.get(0);
 
-        repo.logPrgStateExec(); // Log initial state
+        repo.logPrgStateExec(prg); // Log initial state
         int step = 0;
         if (displayFlag) display(prg, step);
 
@@ -36,7 +29,7 @@ public class Controller {
             prg.oneStep();
             step++;
 
-            repo.logPrgStateExec(); // Log after step
+            repo.logPrgStateExec(prg); // Log after step
 
             // Garbage collection
             prg.getHeap().setContent(GarbageCollector.safeGarbageCollector(
@@ -44,7 +37,7 @@ public class Controller {
                     prg.getHeap().getContent()
             ));
 
-            repo.logPrgStateExec(); // Log after GC
+            repo.logPrgStateExec(prg); // Log after GC
 
             if (displayFlag) display(prg, step);
         }

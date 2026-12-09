@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ControllerTest {
     @TempDir Path dir;
 
-    private PrgState run(interpreter.model.stmt.IStmt program) throws MyException {
+    private PrgState run(interpreter.model.stmt.IStmt program) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep();
