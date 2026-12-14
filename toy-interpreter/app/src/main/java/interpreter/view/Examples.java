@@ -149,4 +149,21 @@ public class Examples {
                                                                                     new PrintStmt(new ReadHeapExp(new VarExp("a"))))))),
                                                     new CompStmt(new PrintStmt(new VarExp("v")),
                                                             new PrintStmt(new ReadHeapExp(new VarExp("a")))))))));
+
+    // ILL-TYPED: int v; v = true  (variable is int, expression is bool)
+    public static final IStmt ILL1 =
+            new CompStmt(
+                    new VarDeclStmt("v", new IntType()),
+                    new AssignStmt("v", new ValueExp(new BoolValue(true)))
+            );
+
+    // ILL-TYPED: int v; while (v) print(v)  (while condition is not boolean)
+    public static final IStmt ILL2 =
+            new CompStmt(
+                    new VarDeclStmt("v", new IntType()),
+                    new WhileStmt(
+                            new VarExp("v"),
+                            new PrintStmt(new VarExp("v"))
+                    )
+            );
 }
